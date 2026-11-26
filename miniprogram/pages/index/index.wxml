@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="header">
+    <text class="title">🦢 抓大鹅复刻版</text>
+    <text class="subtitle">学习复刻 · 三层叠牌 · 集齐 3 个消除</text>
+    <view class="stats">
+      <text>剩余 {{remain}} 张</text>
+      <text>⏱ {{timeStr}}</text>
+      <text>第 1 关</text>
+    </view>
+  </view>
+
+  <view class="board">
+    <block wx:for="{{tiles}}" wx:key="id">
+      <view wx:if="{{item.onBoard}}" class="tile layer{{item.layer}} {{item.free ? 'free' : 'blocked'}}" style="left:{{item.x}}rpx;top:{{item.y}}rpx;" data-id="{{item.id}}" bindtap="onTileTap">
+        <text>{{item.emoji}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="props">
+    <button class="prop-btn" bindtap="onShuffle" disabled="{{shuffleLeft <= 0 || status !== 'playing'}}">🔀 洗牌 ×{{shuffleLeft}}</button>
+    <button class="prop-btn" bindtap="onUndo" disabled="{{undoLeft <= 0 || status !== 'playing'}}">↩️ 撤销 ×{{undoLeft}}</button>
+    <button class="prop-btn" bindtap="onRestart">🔄 重开</button>
+  </view>
+
+  <view class="tray-wrap">
+    <text class="tray-label">收纳槽（集齐 3 个相同自动消除）</text>
+    <view class="tray">
+      <block wx:for="{{traySlots}}" wx:key="index">
+        <view class="slot {{item ? 'filled' : ''}}">
+          <text wx:if="{{item}}">{{item.emoji}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <text class="hint">{{hint}}</text>
+
+  <view class="overlay" wx:if="{{status !== 'playing'}}">
+    <view class="card">
+      <text class="big-emoji">{{status === 'win' ? '🦢' : '💨'}}</text>
+      <text class="overlay-title">{{status === 'win' ? '抓住大鹅啦！' : '槽位满了，大鹅跑掉啦'}}</text>
+      <text class="overlay-text">{{status === 'win' ? '用时 ' + timeStr + '，共消除 51 张牌，太厉害了！' : '还剩 ' + remain + ' 张牌没清掉，再试一次吧！'}}</text>
+      <button class="again-btn" bindtap="onRestart">再来一局</button>
+    </view>
+  </view>
+</view>
